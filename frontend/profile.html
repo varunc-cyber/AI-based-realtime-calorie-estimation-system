@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Burn-Ex | Profile</title>
+
+    <link
+        rel="stylesheet"
+        href="/style.css"
+    >
+
+</head>
+
+
+<body>
+
+<div class="workout-app">
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <span class="logo-mark">
+                B
+            </span>
+
+            <span>
+                BURN-EX
+            </span>
+
+        </div>
+
+
+        <nav>
+
+            <a
+                class="nav-item"
+                href="/"
+            >
+                <span>⌂</span>
+                Home
+            </a>
+
+
+            <a
+                class="nav-item"
+                href="/workout.html"
+            >
+                <span>🏋</span>
+                Workout
+            </a>
+
+
+            <a
+                class="nav-item"
+                href="/history.html"
+            >
+                <span>▥</span>
+                History
+            </a>
+
+
+            <a
+                class="nav-item active"
+                href="/profile.html"
+            >
+                <span>♙</span>
+                Profile
+            </a>
+
+        </nav>
+
+
+        <!-- PROFILE MINI -->
+
+        <div class="sidebar-bottom">
+
+            <a
+                href="/profile.html"
+                class="profile-mini profile-link"
+            >
+
+                <div
+                    class="avatar"
+                    id="sidebarAvatar"
+                >
+                    U
+                </div>
+
+                <div>
+
+                    <strong id="sidebarName">
+                        Burn-Ex User
+                    </strong>
+
+                    <small>
+                        Fitness Journey
+                    </small>
+
+                </div>
+
+            </a>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+
+    <main class="workout-main">
+
+
+        <!-- HEADER -->
+
+        <header class="workout-header">
+
+            <div>
+
+                <p class="eyebrow">
+                    BURN-EX AI FITNESS
+                </p>
+
+                <h1>
+                    My Profile
+                </h1>
+
+                <p class="subtitle">
+                    Manage your personal fitness information
+                </p>
+
+            </div>
+
+
+            <div class="live-status">
+
+                <span
+                    id="profileStatusDot"
+                    class="status-dot"
+                ></span>
+
+                <span id="profileStatus">
+                    READY
+                </span>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =================================================
+             PROFILE CARD
+        ================================================== -->
+
+        <section class="profile-page-card">
+
+
+            <!-- PROFILE HEADER -->
+
+            <div class="profile-page-header">
+
+                <div
+                    class="profile-large-avatar"
+                    id="profileAvatar"
+                >
+                    U
+                </div>
+
+                <div>
+
+                    <p class="eyebrow">
+                        PERSONAL PROFILE
+                    </p>
+
+                    <h2 id="profileDisplayName">
+                        Burn-Ex User
+                    </h2>
+
+                    <p>
+                        Your information is used to personalize
+                        your workout analytics.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 BASIC INFORMATION
+            ================================================== -->
+
+            <div class="profile-section">
+
+                <div class="profile-section-title">
+
+                    <h3>
+                        Basic Information
+                    </h3>
+
+                    <p>
+                        Enter your personal details
+                    </p>
+
+                </div>
+
+
+                <div class="profile-grid">
+
+
+                    <!-- NAME -->
+
+                    <div class="profile-field">
+
+                        <label for="name">
+                            Full Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="name"
+                            placeholder="Enter your name"
+                        >
+
+                    </div>
+
+
+                    <!-- AGE -->
+
+                    <div class="profile-field">
+
+                        <label for="age">
+                            Age
+                        </label>
+
+                        <input
+                            type="number"
+                            id="age"
+                            min="10"
+                            max="100"
+                            placeholder="Enter age"
+                        >
+
+                    </div>
+
+
+                    <!-- GENDER -->
+
+                    <div class="profile-field">
+
+                        <label for="gender">
+                            Gender
+                        </label>
+
+                        <select id="gender">
+
+                            <option value="">
+                                Select gender
+                            </option>
+
+                            <option value="Male">
+                                Male
+                            </option>
+
+                            <option value="Female">
+                                Female
+                            </option>
+
+                            <option value="Other">
+                                Other
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- HEIGHT -->
+
+                    <div class="profile-field">
+
+                        <label for="height">
+                            Height (cm)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="height"
+                            min="100"
+                            max="250"
+                            step="0.1"
+                            placeholder="e.g. 170"
+                        >
+
+                    </div>
+
+
+                    <!-- WEIGHT -->
+
+                    <div class="profile-field">
+
+                        <label for="weight">
+                            Body Weight (kg)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="weight"
+                            min="20"
+                            max="250"
+                            step="0.1"
+                            placeholder="e.g. 68"
+                        >
+
+                        <small>
+                            Used for calorie estimation
+                        </small>
+
+                    </div>
+
+
+                    <!-- ACTIVITY -->
+
+                    <div class="profile-field">
+
+                        <label for="activityLevel">
+                            Activity Level
+                        </label>
+
+                        <select id="activityLevel">
+
+                            <option value="">
+                                Select activity level
+                            </option>
+
+                            <option value="sedentary">
+                                Sedentary
+                            </option>
+
+                            <option value="light">
+                                Lightly Active
+                            </option>
+
+                            <option value="moderate">
+                                Moderately Active
+                            </option>
+
+                            <option value="active">
+                                Very Active
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 FITNESS GOAL
+            ================================================== -->
+
+            <div class="profile-section">
+
+                <div class="profile-section-title">
+
+                    <h3>
+                        Fitness Goal
+                    </h3>
+
+                    <p>
+                        What do you want to achieve?
+                    </p>
+
+                </div>
+
+
+                <div class="goal-grid">
+
+
+                    <label
+                        class="goal-option"
+                        data-goal="weight_loss"
+                    >
+
+                        <input
+                            type="radio"
+                            name="goal"
+                            value="weight_loss"
+                        >
+
+                        <span class="goal-icon">
+                            🔥
+                        </span>
+
+                        <span>
+
+                            <strong>
+                                Weight Loss
+                            </strong>
+
+                            <small>
+                                Burn calories and reduce body fat
+                            </small>
+
+                        </span>
+
+                    </label>
+
+
+
+                    <label
+                        class="goal-option"
+                        data-goal="muscle_gain"
+                    >
+
+                        <input
+                            type="radio"
+                            name="goal"
+                            value="muscle_gain"
+                        >
+
+                        <span class="goal-icon">
+                            💪
+                        </span>
+
+                        <span>
+
+                            <strong>
+                                Muscle Gain
+                            </strong>
+
+                            <small>
+                                Build strength and muscle
+                            </small>
+
+                        </span>
+
+                    </label>
+
+
+
+                    <label
+                        class="goal-option"
+                        data-goal="fitness"
+                    >
+
+                        <input
+                            type="radio"
+                            name="goal"
+                            value="fitness"
+                        >
+
+                        <span class="goal-icon">
+                            🏃
+                        </span>
+
+                        <span>
+
+                            <strong>
+                                General Fitness
+                            </strong>
+
+                            <small>
+                                Improve overall fitness
+                            </small>
+
+                        </span>
+
+                    </label>
+
+
+
+                    <label
+                        class="goal-option"
+                        data-goal="endurance"
+                    >
+
+                        <input
+                            type="radio"
+                            name="goal"
+                            value="endurance"
+                        >
+
+                        <span class="goal-icon">
+                            ⚡
+                        </span>
+
+                        <span>
+
+                            <strong>
+                                Endurance
+                            </strong>
+
+                            <small>
+                                Improve stamina and endurance
+                            </small>
+
+                        </span>
+
+                    </label>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 DAILY TARGET
+            ================================================== -->
+
+            <div class="profile-section">
+
+                <div class="profile-section-title">
+
+                    <h3>
+                        Daily Target
+                    </h3>
+
+                    <p>
+                        Set your daily calorie target
+                    </p>
+
+                </div>
+
+
+                <div class="profile-grid">
+
+
+                    <div class="profile-field">
+
+                        <label for="dailyCalorieGoal">
+                            Daily Calorie Goal (kcal)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="dailyCalorieGoal"
+                            min="50"
+                            max="5000"
+                            value="300"
+                        >
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 ACTIONS
+            ================================================== -->
+
+            <div class="profile-actions">
+
+                <button
+                    id="resetProfile"
+                    class="profile-secondary-btn"
+                >
+                    RESET
+                </button>
+
+
+                <button
+                    id="saveProfile"
+                    class="profile-save-btn"
+                >
+                    SAVE PROFILE
+                </button>
+
+            </div>
+
+
+            <!-- SUCCESS MESSAGE -->
+
+            <div
+                id="profileMessage"
+                class="profile-message"
+            >
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+</div>
+
+
+<script src="/profile.js"></script>
+
+</body>
+
+</html>

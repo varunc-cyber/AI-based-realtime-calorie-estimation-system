@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Burn-Ex | Live Workout</title>
+
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+<div class="workout-app">
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <span class="logo-mark">B</span>
+            <span>BURN-EX</span>
+        </div>
+
+        <nav>
+
+            <a class="nav-item" href="/">
+                <span>⌂</span>
+                Home
+            </a>
+
+            <a class="nav-item active" href="/workout.html">
+                <span>🏋</span>
+                Workout
+            </a>
+
+            <a class="nav-item" href="/history.html">
+                <span>▥</span>
+                History
+            </a>
+            <a
+    class="nav-item"
+    href="/profile.html"
+>
+    <span>♙</span>
+    Profile
+</a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="profile-mini">
+
+                <div class="avatar">
+                    U
+                </div>
+
+                <div>
+                    <strong>Burn-Ex User</strong>
+                    <small>AI Fitness</small>
+                </div>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =====================================================
+         MAIN
+    ====================================================== -->
+
+    <main class="workout-main">
+
+        <!-- TOP BAR -->
+
+        <header class="workout-header">
+
+            <div>
+
+                <p class="eyebrow">
+                    BURN-EX AI FITNESS
+                </p>
+
+                <h1>
+                    Live Workout
+                </h1>
+
+                <p class="subtitle">
+                    Real-time exercise recognition and calorie tracking
+                </p>
+
+            </div>
+
+
+            <div class="live-status">
+
+                <span
+                    id="connectionDot"
+                    class="status-dot offline">
+                </span>
+
+                <span id="connectionText">
+                    CONNECTING
+                </span>
+
+            </div>
+            <!-- WORKOUT TIMER -->
+<div class="workout-timer" id="workoutTimer">
+    ⏱ <span id="timerValue">00:00</span>
+</div>
+
+        </header>
+
+
+        <!-- =================================================
+             USER WEIGHT
+        ================================================== -->
+
+        <section class="weight-panel">
+
+            <div>
+
+                <p class="eyebrow">
+                    USER PROFILE
+                </p>
+
+                <h3>
+                    Body Weight
+                </h3>
+
+            </div>
+
+            <div class="weight-input-area">
+
+                <input
+                    type="number"
+                    id="weightInput"
+                    min="20"
+                    max="250"
+                    value="70"
+                    placeholder="Weight">
+
+                <span>
+                    kg
+                </span>
+
+                <button
+                    id="setWeightBtn"
+                    class="small-btn">
+
+                    SET WEIGHT
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             MAIN WORKOUT GRID
+        ================================================== -->
+
+        <section class="workout-grid">
+
+
+            <!-- =============================================
+                 LEFT INFORMATION PANEL
+            ============================================== -->
+
+            <div class="workout-info-panel">
+
+                <div class="panel-heading">
+
+                    <span class="eyebrow">
+                        LIVE ANALYSIS
+                    </span>
+
+                    <span
+                        id="recognitionStatus"
+                        class="analysis-status">
+
+                        WAITING
+
+                    </span>
+
+                </div>
+
+
+                <!-- EXERCISE -->
+
+                <div class="metric-large">
+
+                    <span>
+                        EXERCISE
+                    </span>
+
+                    <strong id="exerciseValue">
+                        WAITING
+                    </strong>
+
+                    <small id="confidenceValue">
+                        0% confidence
+                    </small>
+
+                </div>
+
+
+                <!-- REPS -->
+
+                <div class="metric-row">
+
+                    <div>
+
+                        <span>
+                            REPS
+                        </span>
+
+                        <strong id="repsValue">
+                            0
+                        </strong>
+
+                    </div>
+
+                    <div>
+
+                        <span>
+                            STAGE
+                        </span>
+
+                        <strong id="stageValue">
+                            WAIT
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- INTENSITY -->
+
+                <div class="metric-row">
+
+                    <div>
+
+                        <span>
+                            INTENSITY
+                        </span>
+
+                        <strong id="intensityValue">
+                            —
+                        </strong>
+
+                    </div>
+
+                    <div>
+
+                        <span>
+                            MET
+                        </span>
+
+                        <strong id="metValue">
+                            0.0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PERFORMANCE -->
+
+                <div class="performance-box">
+
+                    <div class="performance-header">
+
+                        <span>
+                            MOVEMENT ANALYSIS
+                        </span>
+
+                    </div>
+
+
+                    <div class="performance-item">
+
+                        <span>
+                            Range of Motion
+                        </span>
+
+                        <strong id="romValue">
+                            0°
+                        </strong>
+
+                    </div>
+
+
+                    <div class="performance-item">
+
+                        <span>
+                            Movement Speed
+                        </span>
+
+                        <strong id="speedValue">
+                            0°
+                        </strong>
+
+                    </div>
+
+
+                    <div class="performance-item">
+
+                        <span>
+                            Reps / Minute
+                        </span>
+
+                        <strong id="rpmValue">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- START / STOP -->
+
+                <div class="control-buttons">
+
+                    <button
+                        id="startBtn"
+                        class="primary-btn">
+
+                        START WORKOUT
+                        <span>▶</span>
+
+                    </button>
+
+                    <button
+                        id="stopBtn"
+                        class="stop-btn"
+                        disabled>
+
+                        STOP WORKOUT
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- =============================================
+                 CAMERA
+            ============================================== -->
+
+            <div class="camera-panel">
+
+                <div class="camera-header">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            LIVE CAMERA
+                        </span>
+
+                        <h2>
+                            Exercise Detection
+                        </h2>
+
+                    </div>
+
+                    <span
+                        id="cameraStatus"
+                        class="camera-badge">
+
+                        CAMERA OFF
+
+                    </span>
+
+                </div>
+
+
+                <div class="camera-container">
+
+                    <video
+                        id="camera"
+                        autoplay
+                        playsinline>
+                    </video>
+
+
+                    <canvas
+                        id="captureCanvas"
+                        style="display:none;">
+                    </canvas>
+
+
+                    <!-- CAMERA OVERLAY -->
+
+                    <div class="camera-overlay">
+
+                        <div class="corner top-left"></div>
+                        <div class="corner top-right"></div>
+                        <div class="corner bottom-left"></div>
+                        <div class="corner bottom-right"></div>
+
+                        <div class="camera-center-message"
+                             id="cameraMessage">
+
+                            Click START WORKOUT
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- LIVE EXERCISE LABEL -->
+
+                    <div class="live-exercise-label">
+
+                        <span>
+                            DETECTED
+                        </span>
+
+                        <strong id="cameraExercise">
+                            —
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =============================================
+                 RIGHT CALORIE PANEL
+            ============================================== -->
+
+            <div class="calorie-panel">
+
+                <div class="calorie-header">
+
+                    <span class="eyebrow">
+                        LIVE SESSION
+                    </span>
+
+                    <span class="fire">
+                        🔥
+                    </span>
+
+                </div>
+
+
+                <!-- TOTAL CALORIES -->
+
+                <div class="total-calorie">
+
+                    <span>
+                        TOTAL CALORIES
+                    </span>
+
+                    <strong id="totalCalories">
+                        0.0
+                    </strong>
+
+                    <small>
+                        kcal
+                    </small>
+
+                </div>
+
+
+                <!-- CURRENT EXERCISE -->
+
+                <div class="current-calorie">
+
+                    <span>
+                        CURRENT EXERCISE
+                    </span>
+
+                    <strong id="currentCalories">
+                        0.0 kcal
+                    </strong>
+
+                </div>
+
+
+                <!-- GOAL -->
+
+                <div class="goal-section">
+
+                    <div class="goal-header">
+
+                        <span>
+                            DAILY GOAL
+                        </span>
+
+                        <strong>
+                            <span id="goalCalories">
+                                300
+                            </span>
+                            kcal
+                        </strong>
+
+                    </div>
+
+
+                    <div class="progress-track">
+
+                        <div
+                            id="goalProgress"
+                            class="progress-fill">
+                        </div>
+
+                    </div>
+
+
+                    <small id="goalText">
+                        0 / 300 kcal
+                    </small>
+
+                </div>
+
+
+                <!-- EXERCISE BREAKDOWN -->
+
+                <div class="breakdown">
+
+                    <div class="breakdown-title">
+                        SESSION BREAKDOWN
+                    </div>
+
+
+                    <div class="breakdown-row">
+
+                        <span>
+                            Squat
+                        </span>
+
+                        <strong id="squatCalories">
+                            0.0
+                        </strong>
+
+                    </div>
+
+
+                    <div class="breakdown-row">
+
+                        <span>
+                            Abs
+                        </span>
+
+                        <strong id="absCalories">
+                            0.0
+                        </strong>
+
+                    </div>
+
+
+                    <div class="breakdown-row">
+
+                        <span>
+                            Bicep Curl
+                        </span>
+
+                        <strong id="bicepCalories">
+                            0.0
+                        </strong>
+
+                    </div>
+
+
+                    <div class="breakdown-row">
+
+                        <span>
+                            Shoulder
+                        </span>
+
+                        <strong id="shoulderCalories">
+                            0.0
+                        </strong>
+
+                    </div>
+
+
+                    <div class="breakdown-row">
+
+                        <span>
+                            Tricep
+                        </span>
+
+                        <strong id="tricepCalories">
+                            0.0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             SESSION MESSAGE
+        ================================================== -->
+
+        <div
+            id="sessionMessage"
+            class="session-message">
+
+            Set your body weight and press
+            <strong>START WORKOUT</strong>.
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<script src="/app.js"></script>
+
+</body>
+</html>

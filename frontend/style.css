@@ -1,0 +1,2271 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --bg: #050505;
+    --panel: #101010;
+    --panel-light: #171717;
+    --border: #272727;
+    --yellow: #f5c400;
+    --yellow-light: #ffd52a;
+    --white: #ffffff;
+    --muted: #8c8c8c;
+    --green: #74df22;
+}
+
+body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.app {
+    display: flex;
+    min-height: 100vh;
+}
+
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 240px;
+    background: #090909;
+    border-right: 1px solid var(--border);
+    padding: 28px 18px;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    font-size: 20px;
+    letter-spacing: 1px;
+    margin-bottom: 55px;
+}
+
+.logo-mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: var(--yellow);
+    color: #000;
+    display: grid;
+    place-items: center;
+    font-weight: 900;
+}
+
+nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 15px;
+    border-radius: 10px;
+    color: #999;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.nav-item:hover {
+    background: #151515;
+    color: white;
+}
+
+.nav-item.active {
+    background: #1b1b1b;
+    color: white;
+}
+
+.nav-item.active span:first-child {
+    color: var(--yellow);
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+.profile-mini {
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.avatar {
+    width: 38px;
+    height: 38px;
+    background: #222;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: var(--yellow);
+    font-weight: bold;
+}
+
+.profile-mini strong {
+    display: block;
+    font-size: 12px;
+}
+
+.profile-mini small {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+
+/* MAIN */
+
+.main {
+    margin-left: 240px;
+    width: calc(100% - 240px);
+    padding: 38px 45px 60px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 32px;
+}
+
+.eyebrow {
+    color: var(--yellow);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+h1 {
+    font-size: 36px;
+    line-height: 1.1;
+}
+
+.subtitle {
+    color: var(--muted);
+    margin-top: 9px;
+    font-size: 14px;
+}
+
+.status {
+    border: 1px solid #272727;
+    background: #101010;
+    padding: 11px 15px;
+    border-radius: 9px;
+    color: #aaa;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    display: inline-block;
+    background: var(--green);
+    border-radius: 50%;
+    margin-right: 7px;
+}
+
+
+/* STATISTICS */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 21px;
+}
+
+.stat-card.highlight {
+    border-color: #4b4000;
+}
+
+.stat-label {
+    display: block;
+    color: #777;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    font-weight: 800;
+    margin-bottom: 13px;
+}
+
+.stat-card strong {
+    font-size: 30px;
+    font-weight: 800;
+}
+
+.stat-card small {
+    color: #888;
+    margin-left: 5px;
+}
+
+
+/* HERO */
+
+.hero-card {
+    min-height: 340px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background:
+        radial-gradient(
+            circle at 80% 50%,
+            rgba(245,196,0,0.13),
+            transparent 35%
+        ),
+        #101010;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    overflow: hidden;
+    padding: 50px 60px;
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.badge {
+    display: inline-block;
+    border: 1px solid #554800;
+    color: var(--yellow);
+    background: #181500;
+    padding: 7px 10px;
+    border-radius: 6px;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 18px;
+}
+
+.hero-content h2 {
+    font-size: 48px;
+    line-height: 1.03;
+    margin-bottom: 18px;
+}
+
+.hero-content h2 span {
+    color: var(--yellow);
+}
+
+.hero-content p {
+    max-width: 520px;
+    color: #8c8c8c;
+    line-height: 1.7;
+    font-size: 14px;
+    margin-bottom: 28px;
+}
+
+.primary-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 25px;
+    background: var(--yellow);
+    color: #000;
+    padding: 15px 20px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    transition: 0.2s;
+}
+
+.primary-btn:hover {
+    background: var(--yellow-light);
+    transform: translateY(-2px);
+}
+
+.hero-visual {
+    width: 280px;
+    height: 280px;
+    display: grid;
+    place-items: center;
+}
+
+.visual-ring {
+    width: 230px;
+    height: 230px;
+    border: 1px solid #4c4200;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    box-shadow:
+        0 0 60px rgba(245,196,0,0.12),
+        inset 0 0 50px rgba(245,196,0,0.05);
+}
+
+.visual-person {
+    color: var(--yellow);
+    font-size: 80px;
+}
+
+
+/* FEATURES */
+
+.section {
+    margin-top: 35px;
+}
+
+.section-heading h2 {
+    font-size: 24px;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 18px;
+}
+
+.feature-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 24px;
+}
+
+.feature-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    background: #1b190d;
+    color: var(--yellow);
+    border-radius: 9px;
+    margin-bottom: 18px;
+}
+
+.feature-card h3 {
+    font-size: 15px;
+    margin-bottom: 9px;
+}
+
+.feature-card p {
+    color: #777;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+
+    .sidebar {
+        width: 190px;
+    }
+
+    .main {
+        margin-left: 190px;
+        width: calc(100% - 190px);
+        padding: 30px;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero-card {
+        padding: 35px;
+    }
+
+    .hero-content h2 {
+        font-size: 38px;
+    }
+}
+
+@media (max-width: 700px) {
+
+    .sidebar {
+        display: none;
+    }
+
+    .main {
+        margin-left: 0;
+        width: 100%;
+        padding: 22px;
+    }
+
+    .stats-grid,
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-visual {
+        display: none;
+    }
+}
+
+/* ============================================================
+   BURN-EX WORKOUT PAGE
+============================================================ */
+
+.workout-main {
+    margin-left: 240px;
+    width: calc(100% - 240px);
+    padding: 32px 40px 50px;
+}
+
+.workout-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 25px;
+}
+
+.workout-header h1 {
+    font-size: 34px;
+    margin-bottom: 5px;
+}
+
+.live-status {
+    background: #111;
+    border: 1px solid #2b2b2b;
+    border-radius: 9px;
+    padding: 11px 15px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.status-dot.offline {
+    background: #777;
+}
+
+
+/* WEIGHT */
+
+.weight-panel {
+    background: #101010;
+    border: 1px solid #292929;
+    border-radius: 12px;
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.weight-panel h3 {
+    font-size: 16px;
+}
+
+.weight-input-area {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.weight-input-area input {
+    width: 90px;
+    padding: 11px;
+    background: #181818;
+    border: 1px solid #333;
+    border-radius: 7px;
+    color: white;
+    outline: none;
+}
+
+.weight-input-area input:focus {
+    border-color: #f5c400;
+}
+
+.weight-input-area span {
+    color: #888;
+    font-size: 12px;
+}
+
+.small-btn {
+    border: 1px solid #4c4200;
+    background: #171500;
+    color: #f5c400;
+    padding: 11px 14px;
+    border-radius: 7px;
+    font-size: 9px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+
+/* GRID */
+
+.workout-grid {
+    display: grid;
+    grid-template-columns: 280px minmax(400px, 1fr) 280px;
+    gap: 16px;
+}
+
+
+/* PANELS */
+
+.workout-info-panel,
+.camera-panel,
+.calorie-panel {
+    background: #101010;
+    border: 1px solid #292929;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.workout-info-panel {
+    padding: 20px;
+}
+
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.analysis-status {
+    color: #777;
+    font-size: 8px;
+    font-weight: 800;
+}
+
+
+/* METRICS */
+
+.metric-large {
+    border-bottom: 1px solid #242424;
+    padding-bottom: 20px;
+    margin-bottom: 18px;
+}
+
+.metric-large span,
+.metric-row span,
+.total-calorie span,
+.current-calorie span {
+    display: block;
+    color: #777;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    margin-bottom: 7px;
+}
+
+.metric-large strong {
+    display: block;
+    color: #f5c400;
+    font-size: 27px;
+    font-weight: 900;
+}
+
+.metric-large small {
+    color: #666;
+    font-size: 10px;
+}
+
+.metric-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    border-bottom: 1px solid #242424;
+    padding-bottom: 18px;
+    margin-bottom: 18px;
+}
+
+.metric-row strong {
+    font-size: 17px;
+}
+
+
+/* PERFORMANCE */
+
+.performance-box {
+    background: #151515;
+    border-radius: 9px;
+    padding: 14px;
+    margin-bottom: 20px;
+}
+
+.performance-header {
+    color: #f5c400;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 13px;
+}
+
+.performance-item {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid #262626;
+    padding: 10px 0;
+}
+
+.performance-item span {
+    color: #777;
+    font-size: 10px;
+}
+
+.performance-item strong {
+    font-size: 11px;
+}
+
+
+/* BUTTONS */
+
+.control-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.primary-btn,
+.stop-btn {
+    border: none;
+    border-radius: 8px;
+    padding: 14px;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    cursor: pointer;
+}
+
+.primary-btn {
+    background: #f5c400;
+    color: #000;
+}
+
+.primary-btn:hover {
+    background: #ffd52a;
+}
+
+.stop-btn {
+    background: #1d1d1d;
+    border: 1px solid #333;
+    color: #aaa;
+}
+
+.stop-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+
+/* CAMERA */
+
+/* ============================================================
+   CAMERA
+============================================================ */
+
+.camera-panel {
+    padding: 18px;
+}
+
+.camera-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.camera-header h2 {
+    font-size: 17px;
+}
+
+.camera-badge {
+    background: #171717;
+    border: 1px solid #303030;
+    padding: 7px 9px;
+    border-radius: 6px;
+    color: #777;
+    font-size: 8px;
+    font-weight: 800;
+}
+
+
+/* ============================================================
+   CAMERA CONTAINER
+============================================================ */
+
+.camera-container {
+    position: relative;
+    width: 100%;
+    height: 570px;
+    background: #050505;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #242424;
+}
+
+
+/* ============================================================
+   LIVE CAMERA
+============================================================ */
+
+#camera {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    display: block;
+
+    /* Mirror webcam */
+    transform: scaleX(-1);
+
+    z-index: 1;
+
+    background: #050505;
+}
+
+
+/* ============================================================
+   MEDIAPIPE POSE CANVAS
+============================================================ */
+
+#poseCanvas {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    /* Same mirror direction as the camera */
+    transform: scaleX(-1);
+
+    z-index: 10;
+
+    pointer-events: none;
+
+    display: block;
+}
+
+
+/* ============================================================
+   HIDDEN CAPTURE CANVAS
+============================================================ */
+
+#captureCanvas {
+    display: none !important;
+}
+
+
+/* ============================================================
+   CAMERA OVERLAY
+============================================================ */
+
+.camera-overlay {
+    position: absolute;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    z-index: 20;
+}
+
+.corner {
+    position: absolute;
+
+    width: 35px;
+    height: 35px;
+
+    border-color: #f5c400;
+    border-style: solid;
+}
+
+.corner.top-left {
+    top: 18px;
+    left: 18px;
+
+    border-width: 2px 0 0 2px;
+}
+
+.corner.top-right {
+    top: 18px;
+    right: 18px;
+
+    border-width: 2px 2px 0 0;
+}
+
+.corner.bottom-left {
+    bottom: 18px;
+    left: 18px;
+
+    border-width: 0 0 2px 2px;
+}
+
+.corner.bottom-right {
+    bottom: 18px;
+    right: 18px;
+
+    border-width: 0 2px 2px 0;
+}
+
+
+.camera-center-message {
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    transform: translate(-50%, -50%);
+
+    background: rgba(0, 0, 0, 0.65);
+
+    padding: 13px 18px;
+
+    border-radius: 7px;
+
+    color: white;
+
+    font-size: 11px;
+    font-weight: 700;
+}
+
+
+/* ============================================================
+   CAMERA EXERCISE LABEL
+============================================================ */
+
+.live-exercise-label {
+    position: absolute;
+
+    left: 20px;
+    bottom: 20px;
+
+    background: rgba(0, 0, 0, 0.75);
+
+    padding: 10px 14px;
+
+    border-radius: 7px;
+
+    z-index: 30;
+}
+
+.live-exercise-label span {
+    display: block;
+
+    color: #777;
+
+    font-size: 8px;
+
+    letter-spacing: 1px;
+}
+
+.live-exercise-label strong {
+    display: block;
+
+    color: #f5c400;
+
+    font-size: 17px;
+
+    margin-top: 3px;
+}
+
+
+/* GOAL */
+
+.goal-section {
+    padding: 20px 0;
+    border-bottom: 1px solid #292929;
+}
+
+.goal-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 11px;
+}
+
+.goal-header span {
+    color: #777;
+    font-size: 9px;
+    font-weight: 800;
+}
+
+.goal-header strong {
+    font-size: 10px;
+}
+
+.progress-track {
+    width: 100%;
+    height: 7px;
+    background: #252525;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: #f5c400;
+    border-radius: 10px;
+    transition: width 0.3s;
+}
+
+.goal-section small {
+    display: block;
+    margin-top: 8px;
+    color: #666;
+    font-size: 9px;
+}
+
+
+/* BREAKDOWN */
+
+.breakdown {
+    margin-top: 20px;
+}
+
+.breakdown-title {
+    color: #777;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.breakdown-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 9px 0;
+    border-bottom: 1px solid #1f1f1f;
+}
+
+.breakdown-row span {
+    color: #888;
+    font-size: 10px;
+}
+
+.breakdown-row strong {
+    color: #eee;
+    font-size: 10px;
+}
+
+
+/* SESSION MESSAGE */
+
+.session-message {
+    margin-top: 15px;
+    background: #111;
+    border: 1px solid #252525;
+    border-radius: 8px;
+    padding: 12px;
+    text-align: center;
+    color: #777;
+    font-size: 10px;
+}
+
+.session-message strong {
+    color: #f5c400;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 1200px) {
+
+    .workout-grid {
+        grid-template-columns: 250px 1fr;
+    }
+
+    .calorie-panel {
+        grid-column: 1 / -1;
+    }
+
+    .camera-container {
+        height: 500px;
+    }
+}
+
+@media (max-width: 800px) {
+
+    .workout-main {
+        margin-left: 0;
+        width: 100%;
+        padding: 20px;
+    }
+
+    .sidebar {
+        display: none;
+    }
+
+    .workout-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .weight-panel {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .camera-container {
+        height: 400px;
+    }
+}
+/* ============================================================
+   BURN-EX MEDIAPIPE POSE OVERLAY
+============================================================ */
+
+.camera-container {
+    position: relative;
+    overflow: hidden;
+}
+
+
+/* Camera */
+
+#camera {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    display: block;
+
+    z-index: 1;
+
+    background: #050505;
+
+    transform: scaleX(-1);
+}
+
+
+/* MediaPipe skeleton */
+
+#poseCanvas {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    z-index: 10;
+
+    pointer-events: none;
+
+    display: block;
+
+    transform: scaleX(-1);
+
+    transform-origin: center center;
+}
+
+
+/* Hidden backend capture canvas */
+
+#captureCanvas {
+    display: none !important;
+}
+
+
+/* Existing camera UI remains above skeleton */
+
+.camera-overlay {
+    z-index: 20;
+}
+
+.live-exercise-label {
+    z-index: 30;
+}
+/* ============================================================
+   BURN-EX ANALYTICS
+============================================================ */
+
+.analytics-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 16px;
+
+    margin-bottom: 18px;
+}
+
+
+.analytics-panel {
+
+    background: #101010;
+
+    border: 1px solid #292929;
+
+    border-radius: 14px;
+
+    padding: 22px;
+
+    min-width: 0;
+}
+
+
+.analytics-large {
+
+    grid-column: span 2;
+}
+
+
+.analytics-header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: flex-start;
+
+    margin-bottom: 15px;
+}
+
+
+.analytics-header h2 {
+
+    font-size: 17px;
+
+    margin-top: 5px;
+}
+
+
+.chart-container {
+
+    position: relative;
+
+    width: 100%;
+
+    height: 300px;
+}
+
+
+.chart-small {
+
+    height: 260px;
+}
+
+
+/* ============================================================
+   GOAL ANALYTICS
+============================================================ */
+
+.goal-analytics-panel {
+
+    display: flex;
+
+    flex-direction: column;
+}
+
+
+.goal-big {
+
+    flex: 1;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 30px;
+}
+
+
+.goal-circle {
+
+    width: 150px;
+
+    height: 150px;
+
+    border-radius: 50%;
+
+    border: 12px solid #242424;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    position: relative;
+}
+
+
+.goal-circle::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: -12px;
+
+    border-radius: 50%;
+
+    border: 12px solid transparent;
+
+    border-top-color: #f5c400;
+
+    transform: rotate(35deg);
+}
+
+
+.goal-circle span {
+
+    color: #f5c400;
+
+    font-size: 27px;
+
+    font-weight: 900;
+
+    z-index: 2;
+}
+
+
+.goal-details {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+
+.goal-details strong {
+
+    color: #f5c400;
+
+    font-size: 25px;
+}
+
+
+.goal-details span {
+
+    color: #aaa;
+
+    font-size: 11px;
+}
+
+
+.goal-details small {
+
+    color: #666;
+
+    font-size: 10px;
+}
+
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+
+@media (max-width: 1000px) {
+
+    .analytics-grid {
+
+        grid-template-columns:
+            1fr;
+    }
+
+
+    .analytics-large {
+
+        grid-column: span 1;
+    }
+}
+
+
+@media (max-width: 600px) {
+
+    .analytics-grid {
+
+        grid-template-columns:
+            1fr;
+    }
+
+
+    .goal-big {
+
+        flex-direction: column;
+
+        padding: 20px 0;
+    }
+}
+/* ============================================================
+   BURN-EX PROFILE PAGE
+============================================================ */
+
+.profile-link {
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+
+.profile-page-card {
+    background: #121212;
+    border: 1px solid #2d2d2d;
+    border-radius: 16px;
+    padding: 32px;
+    margin-top: 20px;
+}
+
+
+.profile-page-header {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid #2b2b2b;
+}
+
+
+.profile-large-avatar {
+    width: 82px;
+    height: 82px;
+
+    border-radius: 50%;
+
+    background: #f5c400;
+    color: #111;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 34px;
+    font-weight: 800;
+}
+
+
+.profile-page-header h2 {
+    margin: 4px 0 6px;
+
+    font-size: 28px;
+    color: #ffffff;
+}
+
+
+.profile-page-header p:not(.eyebrow) {
+    margin: 0;
+
+    color: #999;
+}
+
+
+.profile-section {
+    padding: 30px 0;
+
+    border-bottom: 1px solid #2b2b2b;
+}
+
+
+.profile-section-title {
+    margin-bottom: 22px;
+}
+
+
+.profile-section-title h3 {
+    margin: 0 0 6px;
+
+    color: #ffffff;
+
+    font-size: 20px;
+}
+
+
+.profile-section-title p {
+    margin: 0;
+
+    color: #888;
+
+    font-size: 14px;
+}
+
+
+.profile-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 22px;
+}
+
+
+.profile-field {
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+
+.profile-field label {
+    color: #cccccc;
+
+    font-size: 14px;
+
+    font-weight: 600;
+}
+
+
+.profile-field input,
+.profile-field select {
+    width: 100%;
+
+    box-sizing: border-box;
+
+    background: #1c1c1c;
+
+    border: 1px solid #393939;
+
+    border-radius: 9px;
+
+    color: #ffffff;
+
+    padding: 13px 14px;
+
+    font-size: 15px;
+
+    outline: none;
+}
+
+
+.profile-field input:focus,
+.profile-field select:focus {
+    border-color: #f5c400;
+
+    box-shadow:
+        0 0 0 2px
+        rgba(245, 196, 0, 0.12);
+}
+
+
+.profile-field small {
+    color: #777;
+
+    font-size: 12px;
+}
+
+
+/* ============================================================
+   FITNESS GOALS
+============================================================ */
+
+.goal-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 16px;
+}
+
+
+.goal-option {
+    display: flex;
+
+    align-items: center;
+
+    gap: 16px;
+
+    padding: 18px;
+
+    border: 1px solid #333;
+
+    border-radius: 12px;
+
+    background: #191919;
+
+    cursor: pointer;
+
+    transition:
+        border-color 0.2s ease,
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+
+.goal-option:hover {
+    border-color: #777;
+
+    transform: translateY(-1px);
+}
+
+
+.goal-option.selected {
+    border-color: #f5c400;
+
+    background:
+        rgba(245, 196, 0, 0.08);
+}
+
+
+.goal-option input {
+    display: none;
+}
+
+
+.goal-icon {
+    width: 45px;
+    height: 45px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 10px;
+
+    background: #252525;
+
+    font-size: 22px;
+}
+
+
+.goal-option strong {
+    display: block;
+
+    color: #ffffff;
+
+    margin-bottom: 5px;
+}
+
+
+.goal-option small {
+    display: block;
+
+    color: #888;
+
+    line-height: 1.4;
+}
+
+
+/* ============================================================
+   PROFILE ACTIONS
+============================================================ */
+
+.profile-actions {
+    display: flex;
+
+    justify-content: flex-end;
+
+    gap: 14px;
+
+    padding-top: 28px;
+}
+
+
+.profile-save-btn,
+.profile-secondary-btn {
+    border-radius: 9px;
+
+    padding: 13px 25px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    font-size: 14px;
+}
+
+
+.profile-save-btn {
+    background: #f5c400;
+
+    color: #111;
+
+    border: 1px solid #f5c400;
+}
+
+
+.profile-save-btn:hover {
+    background: #ffd21c;
+}
+
+
+.profile-save-btn:disabled {
+    opacity: 0.6;
+
+    cursor: not-allowed;
+}
+
+
+.profile-secondary-btn {
+    background: transparent;
+
+    color: #aaa;
+
+    border: 1px solid #444;
+}
+
+
+.profile-secondary-btn:hover {
+    border-color: #777;
+
+    color: #ffffff;
+}
+
+
+/* ============================================================
+   PROFILE MESSAGE
+============================================================ */
+
+.profile-message {
+    margin-top: 18px;
+
+    min-height: 20px;
+
+    font-size: 14px;
+
+    text-align: right;
+}
+
+
+.profile-message.success {
+    color: #72e53c;
+}
+
+
+.profile-message.error {
+    color: #ff6262;
+}
+
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+
+@media (max-width: 800px) {
+
+    .profile-grid {
+        grid-template-columns: 1fr;
+    }
+
+
+    .goal-grid {
+        grid-template-columns: 1fr;
+    }
+
+
+    .profile-page-card {
+        padding: 20px;
+    }
+
+
+    .profile-page-header {
+        align-items: flex-start;
+    }
+
+
+    .profile-actions {
+        justify-content: stretch;
+
+        flex-direction: column;
+    }
+
+
+    .profile-save-btn,
+    .profile-secondary-btn {
+        width: 100%;
+    }
+
+}
+/* ============================================================
+   BURN-EX - IMPORTANT LIVE DATA HIGHLIGHT
+   ONLY VISUAL CHANGES
+   DO NOT REMOVE EXISTING CSS
+============================================================ */
+
+
+/* ============================================================
+   1. EXERCISE DETECTION - MAKE IT VERY CLEAR
+============================================================ */
+
+.metric-large {
+    padding: 18px 0 24px;
+}
+
+.metric-large span {
+    color: #999;
+    font-size: 10px;
+    letter-spacing: 1.8px;
+    font-weight: 800;
+}
+
+.metric-large strong {
+    color: #f5c400;
+    font-size: 36px;
+    line-height: 1.1;
+    margin-top: 5px;
+
+    text-shadow:
+        0 0 18px rgba(245, 196, 0, 0.18);
+}
+
+.metric-large small {
+    display: inline-block;
+
+    margin-top: 8px;
+
+    color: #74df22;
+
+    font-size: 11px;
+    font-weight: 700;
+}
+
+
+/* ============================================================
+   2. REPS + STAGE - MAKE THEM BIG
+============================================================ */
+
+.metric-row {
+    gap: 14px;
+}
+
+.metric-row > div {
+    background: #151515;
+
+    border: 1px solid #292929;
+
+    border-radius: 10px;
+
+    padding: 14px 12px;
+}
+
+.metric-row span {
+    color: #888;
+
+    font-size: 9px;
+
+    letter-spacing: 1.5px;
+
+    margin-bottom: 8px;
+}
+
+.metric-row strong {
+    display: block;
+
+    font-size: 27px;
+
+    line-height: 1.1;
+
+    color: #ffffff;
+}
+
+
+/* REPS */
+
+#repsValue {
+    color: #f5c400;
+
+    font-size: 34px;
+
+    font-weight: 900;
+}
+
+
+/* STAGE */
+
+#stageValue {
+    color: #ffd52a;
+
+    font-size: 24px;
+
+    font-weight: 900;
+
+    text-transform: uppercase;
+}
+
+
+/* ============================================================
+   3. CONFIDENCE - MAKE IT VISIBLE
+============================================================ */
+
+#confidenceValue {
+    color: #74df22;
+
+    font-size: 12px;
+
+    font-weight: 800;
+
+    letter-spacing: 0.5px;
+}
+
+
+/* ============================================================
+   4. INTENSITY + MET
+============================================================ */
+
+#intensityValue,
+#metValue {
+    color: #ffffff;
+
+    font-size: 20px;
+
+    font-weight: 900;
+}
+
+#metValue {
+    color: #f5c400;
+}
+
+
+/* ============================================================
+   5. TOTAL CALORIES - HERO FEATURE
+============================================================ */
+
+.calorie-panel {
+    border-color: #3b3200;
+
+    box-shadow:
+        0 0 25px rgba(245, 196, 0, 0.05);
+}
+
+
+/* Header */
+
+.calorie-header {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding-bottom: 12px;
+
+    border-bottom: 1px solid #292929;
+}
+
+
+/* Total calorie area */
+
+.total-calorie {
+    margin-top: 20px;
+
+    padding: 20px 16px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(245, 196, 0, 0.10),
+            rgba(245, 196, 0, 0.025)
+        );
+
+    border: 1px solid #4a3e00;
+
+    border-radius: 12px;
+
+    text-align: center;
+
+    box-shadow:
+        inset 0 0 30px rgba(245, 196, 0, 0.025);
+}
+
+
+.total-calorie span {
+    color: #aaa;
+
+    font-size: 10px;
+
+    letter-spacing: 1.8px;
+
+    margin-bottom: 8px;
+}
+
+
+.total-calorie strong {
+    display: inline-block;
+
+    color: #f5c400;
+
+    font-size: 46px;
+
+    line-height: 1;
+
+    font-weight: 900;
+
+    text-shadow:
+        0 0 20px rgba(245, 196, 0, 0.20);
+}
+
+
+.total-calorie small {
+    color: #ffffff;
+
+    font-size: 16px;
+
+    font-weight: 700;
+
+    margin-left: 5px;
+}
+
+
+/* ============================================================
+   6. CURRENT EXERCISE CALORIES
+============================================================ */
+
+.current-calorie {
+    margin-top: 15px;
+
+    padding: 14px;
+
+    background: #151515;
+
+    border: 1px solid #292929;
+
+    border-radius: 9px;
+}
+
+
+.current-calorie span {
+    color: #888;
+
+    font-size: 9px;
+
+    letter-spacing: 1.5px;
+}
+
+
+.current-calorie strong {
+    display: block;
+
+    color: #ffffff;
+
+    font-size: 22px;
+
+    font-weight: 900;
+
+    margin-top: 5px;
+}
+
+
+/* ============================================================
+   7. DAILY GOAL - STRONGER
+============================================================ */
+
+.goal-section {
+    padding: 20px 0;
+}
+
+
+.goal-header span {
+    color: #999;
+
+    font-size: 10px;
+
+    font-weight: 800;
+}
+
+
+.goal-header strong {
+    color: #ffffff;
+
+    font-size: 12px;
+}
+
+
+#goalCalories {
+    color: #f5c400;
+
+    font-size: 14px;
+}
+
+
+.progress-track {
+    height: 10px;
+
+    background: #292929;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    margin-top: 4px;
+}
+
+
+.progress-fill {
+    background:
+        linear-gradient(
+            90deg,
+            #f5c400,
+            #ffd52a
+        );
+
+    box-shadow:
+        0 0 12px rgba(245, 196, 0, 0.35);
+}
+
+
+#goalText {
+    color: #aaa;
+
+    font-size: 10px;
+
+    font-weight: 700;
+}
+
+
+/* ============================================================
+   8. SESSION BREAKDOWN
+============================================================ */
+
+.breakdown {
+    margin-top: 20px;
+}
+
+
+.breakdown-title {
+    color: #f5c400;
+
+    font-size: 10px;
+
+    letter-spacing: 1.5px;
+
+    font-weight: 900;
+
+    margin-bottom: 10px;
+}
+
+
+.breakdown-row {
+    padding: 11px 8px;
+
+    border-bottom: 1px solid #252525;
+
+    border-radius: 5px;
+
+    transition: background 0.2s ease;
+}
+
+
+.breakdown-row:hover {
+    background: #171717;
+}
+
+
+.breakdown-row span {
+    color: #999;
+
+    font-size: 11px;
+}
+
+
+.breakdown-row strong {
+    color: #f5c400;
+
+    font-size: 12px;
+
+    font-weight: 800;
+}
+
+
+/* ============================================================
+   9. AI STATUS
+============================================================ */
+
+.analysis-status {
+    background: #171717;
+
+    border: 1px solid #343434;
+
+    border-radius: 20px;
+
+    padding: 5px 9px;
+
+    color: #74df22;
+
+    font-size: 8px;
+
+    letter-spacing: 1px;
+}
+
+
+/* ============================================================
+   10. CAMERA - MAKE DETECTION LABEL MORE VISIBLE
+============================================================ */
+
+.live-exercise-label {
+    left: 20px;
+
+    bottom: 20px;
+
+    padding: 12px 17px;
+
+    background:
+        rgba(0, 0, 0, 0.82);
+
+    border: 1px solid #4b3e00;
+
+    box-shadow:
+        0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+
+.live-exercise-label span {
+    color: #aaa;
+
+    font-size: 8px;
+
+    letter-spacing: 1.5px;
+
+    font-weight: 800;
+}
+
+
+.live-exercise-label strong {
+    color: #f5c400;
+
+    font-size: 20px;
+
+    font-weight: 900;
+
+    margin-top: 4px;
+}
+
+
+/* ============================================================
+   11. CAMERA STATUS
+============================================================ */
+
+.camera-badge {
+    font-weight: 900;
+
+    letter-spacing: 1px;
+}
+
+
+/* ============================================================
+   12. START BUTTON - MAKE IT STAND OUT
+============================================================ */
+
+#startBtn {
+    font-size: 11px;
+
+    padding: 16px;
+
+    box-shadow:
+        0 0 20px rgba(245, 196, 0, 0.12);
+}
+
+
+#startBtn:hover {
+    box-shadow:
+        0 0 25px rgba(245, 196, 0, 0.25);
+}
+
+
+/* ============================================================
+   13. WEIGHT PANEL - KEEP SIMPLE
+============================================================ */
+
+.weight-panel {
+    border-color: #292929;
+}
+
+
+/* ============================================================
+   14. IMPORTANT VALUES GLOW SLIGHTLY
+============================================================ */
+
+#exerciseValue,
+#repsValue,
+#totalCalories {
+    transition:
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+
+/* ============================================================
+   15. RESPONSIVE - DON'T BREAK SMALL SCREEN
+============================================================ */
+
+@media (max-width: 1200px) {
+
+    .total-calorie strong {
+        font-size: 40px;
+    }
+
+    .metric-large strong {
+        font-size: 32px;
+    }
+
+}
+
+
+@media (max-width: 800px) {
+
+    .total-calorie strong {
+        font-size: 38px;
+    }
+
+    .metric-large strong {
+        font-size: 30px;
+    }
+
+}
+/* ============================================================
+   BURN-EX WORKOUT TIMER
+   ============================================================ */
+
+.workout-timer {
+    margin-top: 18px;
+    padding: 10px 18px;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    font-size: 20px;
+    font-weight: 700;
+
+    color: #ffd000;
+
+    background: #111111;
+
+    border: 1px solid #333333;
+    border-radius: 10px;
+
+    letter-spacing: 1px;
+}
+
+.workout-timer span {
+    font-variant-numeric: tabular-nums;
+}

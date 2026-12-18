@@ -1,0 +1,107 @@
+[
+    {
+        "total_calories": 0.0,
+        "body_weight_kg": 70.0,
+        "exercise_calories": {
+            "SQUAT": 0.0,
+            "BICEP_CURL": 0.0,
+            "SHOULDER": 0.0,
+            "ABS": 0.0,
+            "TRICEP": 0.0
+        },
+        "reps": {
+            "SQUAT": 0,
+            "BICEP_CURL": 0,
+            "SHOULDER": 0,
+            "ABS": 0,
+            "TRICEP": 0
+        },
+        "timestamp": "2026-08-14T11:10:59.702756",
+        "user_name": "Burn-Ex User",
+        "body_weight": 70.0
+    },
+    {
+        "total_calories": 0.0,
+        "body_weight_kg": 70.0,
+        "exercise_calories": {
+            "SQUAT": 0.0,
+            "BICEP_CURL": 0.0,
+            "SHOULDER": 0.0,
+            "ABS": 0.0,
+            "TRICEP": 0.0
+        },
+        "reps": {
+            "SQUAT": 0,
+            "BICEP_CURL": 0,
+            "SHOULDER": 0,
+            "ABS": 0,
+            "TRICEP": 0
+        },
+        "timestamp": "2026-08-14T11:08:56.209326",
+        "user_name": "Burn-Ex User",
+        "body_weight": 70.0
+    },
+    {
+        "total_calories": 0.0,
+        "body_weight_kg": 70.0,
+        "exercise_calories": {
+            "SQUAT": 0.0,
+            "BICEP_CURL": 0.0,
+            "SHOULDER": 0.0,
+            "ABS": 0.0,
+            "TRICEP": 0.0
+        },
+        "reps": {
+            "SQUAT": 0,
+            "BICEP_CURL": 0,
+            "SHOULDER": 0,
+            "ABS": 0,
+            "TRICEP": 0
+        },
+        "timestamp": "2026-08-14T10:16:41.054921",
+        "user_name": "Yeshwanth S",
+        "body_weight": 70.0
+    },
+    {
+        "total_calories": 3.95,
+        "body_weight_kg": 70.0,
+        "exercise_calories": {
+            "SQUAT": 0.0,
+            "BICEP_CURL": 0.0,
+            "SHOULDER": 1.72,
+            "ABS": 0.0,
+            "TRICEP": 1.75
+        },
+        "reps": {
+            "SQUAT": 0,
+            "BICEP_CURL": 0,
+            "SHOULDER": 7,
+            "ABS": 0,
+            "TRICEP": 1
+        },
+        "timestamp": "2026-08-14T09:36:38.600612",
+        "user_name": "Yeshwanth S",
+        "body_weight": 70.0
+    },
+    {
+        "total_calories": 0.0,
+        "body_weight_kg": 70.0,
+        "exercise_calories": {
+            "SQUAT": 0.0,
+            "BICEP_CURL": 0.0,
+            "SHOULDER": 0.0,
+            "ABS": 0.0,
+            "TRICEP": 0.0
+        },
+        "reps": {
+            "SQUAT": 0,
+            "BICEP_CURL": 0,
+            "SHOULDER": 0,
+            "ABS": 0,
+            "TRICEP": 0
+        },
+        "timestamp": "2026-08-14T09:25:35.832292",
+        "user_name": "Yeshwanth S",
+        "body_weight": 70.0
+    }
+]

@@ -1,0 +1,10 @@
+{
+    "name": "Burn-Ex User",
+    "age": 19,
+    "gender": "Male",
+    "height": 170.0,
+    "weight": 70.0,
+    "activity_level": "light",
+    "goal": "weight_loss",
+    "daily_calorie_goal": 300.0
+}
